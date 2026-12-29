@@ -2452,6 +2452,35 @@
       }
     }
 
+    let unsubscribeLikes = null;
+    let remoteLikesCount = 0;
+
+    function detachLikesListener() {
+      if (typeof unsubscribeLikes === "function") {
+        unsubscribeLikes();
+        unsubscribeLikes = null;
+      }
+    }
+
+    async function subscribeLikes(article) {
+      detachLikesListener();
+      remoteLikesCount = 0;
+      const updateUI = () => {
+        const countEl = document.getElementById("like-count");
+        if (countEl) countEl.textContent = (article.likes || 0) + remoteLikesCount;
+      };
+
+      if (!fbState.configured || !(await ensureFirebase())) return;
+      if (state.currentArticleId !== article.id) return;
+
+      const { doc, onSnapshot } = fbState.sdk;
+      unsubscribeLikes = onSnapshot(doc(fbState.db, "articles", article.id), (snap) => {
+        if (state.currentArticleId !== article.id) return;
+        remoteLikesCount = snap.exists() ? (Number(snap.data().likes) || 0) : 0;
+        updateUI();
+      });
+    }
+    
     function formatFirestoreTime(ts) {
       if (!ts) return "Vừa xong";
       const date = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
@@ -2919,6 +2948,7 @@
 
     function showHomeView(updateHash = true) {
       detachCommentsListener();
+      detachLikesListener();
       state.currentArticleId = null;
       switchView("home-view");
       updateNavActive("home");
@@ -2931,6 +2961,7 @@
 
     function showGalleryView(albumKey = "all", pushHash = true) {
       detachCommentsListener();
+      detachLikesListener();
       state.currentArticleId = null;
       state.album = (albumKey === "all" || GALLERY_ALBUMS[albumKey]) ? albumKey : "all";
       state.galleryLimit = GALLERY_PAGE_SIZE;
@@ -2994,14 +3025,26 @@
         </article>
       `;
 
-      document.getElementById("like-btn").addEventListener("click", (e) => {
+      document.getElementById("like-btn").addEventListener("click", async (e) => {
         const store = getLikeState();
-        store[id] = !store[id];
+        const isLiked = !store[id];
+        store[id] = isLiked;
         localStorage.setItem(STORAGE_KEYS.likes, JSON.stringify(store));
+
         const btn = e.currentTarget;
-        const isLiked = store[id];
         btn.classList.toggle("liked", isLiked);
-        btn.innerHTML = `${isLiked ? "❤️" : "🤍"} <span>Thích</span> (<strong id="like-count">${(article.likes || 0) + (isLiked ? 1 : 0)}</strong>)`;
+        const displayCount = (article.likes || 0) + remoteLikesCount + (isLiked ? 1 : -1);
+        btn.innerHTML = `${isLiked ? "❤️" : "🤍"} <span>Thích</span> (<strong id="like-count">${Math.max(0, displayCount)}</strong>)`;
+
+        if (fbState.configured && (await ensureFirebase())) {
+          const { doc, setDoc, increment } = fbState.sdk;
+          try {
+            await setDoc(doc(fbState.db, "articles", id), { likes: increment(isLiked ? 1 : -1) }, { merge: true });
+          } catch (err) {
+            console.error("Lỗi cập nhật lượt thích:", err);
+            showToast("Không cập nhật được lượt thích lên Firebase");
+          }
+        }
         showToast(isLiked ? "Cảm ơn bạn đã yêu thích bài viết!" : "Đã bỏ thích bài viết");
       });
 
@@ -3019,6 +3062,7 @@
 
       // Kích hoạt bình luận thời gian thực Firebase
       subscribeComments(id);
+      subscribeLikes(article); 
 
       const related = state.articles
         .filter(a => a.id !== id)
