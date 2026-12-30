@@ -1,0 +1,114 @@
+[
+      {
+        id: "ky-yeu-tap-the-1",
+        album: "ky-yeu",
+        title: "Ảnh tập thể C1 trước sân trường nắng đẹp",
+        credit: "Ban biên tập C1",
+        date: "12/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #0f766e 0%, #2563eb 60%, #4f46e5 100%)",
+        coverIcon: "🎓"
+      },
+      {
+        id: "ky-yeu-hanh-lang",
+        album: "ky-yeu",
+        title: "Góc hành lang quen thuộc giờ ra chơi",
+        credit: "Ai đó 1 • Tổ 1",
+        date: "12/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #d97706 0%, #ea580c 55%, #db2777 100%)",
+        coverIcon: "📸"
+      },
+      {
+        id: "van-nghe-20-11",
+        album: "van-nghe",
+        title: "Tiết mục văn nghệ bùng nổ của C1 trên sân khấu",
+        credit: "Đội văn nghệ",
+        date: "11/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #7c3aed 0%, #c026d3 55%, #e11d48 100%)",
+        coverIcon: "🎤"
+      },
+      {
+        id: "hoat-dong-sinh-nhat",
+        album: "hoat-dong",
+        title: "Tổ chức sinh nhật tập thể cuối học kỳ",
+        credit: "Tổ 2 • C1",
+        date: "11/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #059669 0%, #0ea5e9 100%)",
+        coverIcon: "🎂"
+      },
+      {
+        id: "hau-truong-tap-duot",
+        album: "hau-truong",
+        title: "Hậu trường tập nhảy không nhịn được cười",
+        credit: "Ai đó 2",
+        date: "11/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #e11d48 0%, #f97316 100%)",
+        coverIcon: "🤣"
+      },
+      {
+        id: "van-nghe-hoi-thao",
+        album: "van-nghe",
+        title: "Cả lớp cổ vũ hết mình trận bóng đá giao hữu",
+        credit: "Ban thể thao",
+        date: "10/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #1d4ed8 0%, #0284c7 60%, #059669 100%)",
+        coverIcon: "⚽"
+      },
+      {
+        id: "ky-yeu-lop-hoc",
+        album: "ky-yeu",
+        title: "Những chiếc bàn gỗ đầy ắp kỷ niệm khóa 23–27",
+        credit: "Ai đó 3",
+        date: "10/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #334155 0%, #1e40af 60%, #4338ca 100%)",
+        coverIcon: "🎈"
+      },
+      {
+        id: "hoat-dong-on-tap",
+        album: "hoat-dong",
+        title: "Buổi học nhóm ôn thi cuối kỳ tại thư viện",
+        credit: "Tổ Học Tập",
+        date: "09/2026",
+        thumb: "",
+        image: "",
+        gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #06b6d4 100%)",
+        coverIcon: "📚"
+      },
+      {
+       id: "hieu",
+       album: "thanh-vien",
+       title: "Ảnh Hiếu (ảnh đầu tiên được đăng)",
+       credit: "Vinh",
+       date: "12/2026",
+       image: "images/anhhieu1.webp",
+      },
+      {
+      id: "quocanh-quangviet",
+       album: "thanh-vien",
+       title: "Quốc Anh x Quang Việt",
+       credit: "Vinh",
+       date: "12/2026",
+       image: "images/quocanh-quangviet.jfif",
+      },
+      {
+      id: "vanduc-dinhvuong",
+       album: "thanh-vien",
+       title: "Văn Đức x Đình Vương",
+       credit: "Vinh",
+       date: "12/2026",
+       image: "images/vanduc-dinhvuong.jfif",
+      }
+]
