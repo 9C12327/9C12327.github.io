@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi" data-theme="light">
 <head>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bảng Tin C1 • Khóa 23–27</title>
@@ -1609,6 +1610,103 @@
       .btn-primary { padding: 10px 13px; }
       .lightbox-nav { width: 38px; height: 38px; }
     }
+    /* Trình soạn thảo bài viết 2 tab (Trực quan / Mã nguồn HTML) */
+    .editor-modal-card { max-width: 860px; }
+    .editor-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .editor-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .editor-tab-btn.active {
+      background: var(--bg-elevated);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      background: var(--bg-soft);
+    }
+    .tb-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tb-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .editor-visual {
+      min-height: 260px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 12px 12px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      line-height: 1.75;
+      outline: none;
+    }
+    .editor-visual:focus { border-color: var(--primary); }
+    .editor-visual h3 { font-family: "Lora", Georgia, serif; margin: 1em 0 0.45em; }
+    .editor-visual blockquote {
+      margin: 1em 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--primary);
+      background: var(--bg-soft);
+      font-style: italic;
+    }
+    .editor-visual img { border-radius: 10px; margin: 10px auto; max-height: 360px; }
+    .editor-source {
+      width: 100%;
+      min-height: 300px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+    .editor-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--cat-lop-bg);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      font-size: 0.84rem;
+    }
+    .editor-bar.show { display: flex; }
   </style>
 </head>
 <body>
@@ -1704,6 +1802,11 @@
           </div>
 
           <div class="hero-grid reveal" id="hero-grid"></div>
+        </div>
+        <div class="editor-bar" id="editor-status-bar">
+          <span>🟢 Đang đăng nhập Ban biên tập: <strong id="editor-email-label"></strong></span>
+          <button type="button" class="btn-primary" id="bar-new-post" style="padding:7px 14px; font-size:0.8rem;">➕ Viết bài mới</button>
+          <button type="button" class="action-btn" id="bar-logout-btn" style="padding:6px 12px; font-size:0.8rem; margin-left:auto;">Đăng xuất</button>
         </div>
 
         <div class="toolbar-section reveal">
@@ -1942,6 +2045,128 @@
     </div>
   </div>
 
+  <!-- Modal đăng nhập Ban biên tập -->
+  <div class="modal-backdrop" id="login-modal" aria-hidden="true">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>🔐 Đăng nhập Ban biên tập</h3>
+        <button class="icon-btn" id="close-login-modal" aria-label="Đóng">✕</button>
+      </div>
+      <form class="form-grid" id="login-form">
+        <div class="field">
+          <label for="login-email">Email Ban biên tập</label>
+          <input type="email" id="login-email" required placeholder="bantientap@..." autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="login-password">Mật khẩu</label>
+          <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="modal-note" id="login-status-note">
+          Chỉ tài khoản được tạo trên Firebase Authentication và cấp UID trong Firestore Rules mới có quyền đăng/sửa/xóa bài.
+        </div>
+        <button type="submit" class="btn-primary" id="login-submit-btn" style="justify-content:center;">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Trình soạn thảo bài báo (Trực quan + Mã nguồn HTML) -->
+  <div class="modal-backdrop" id="editor-modal" aria-hidden="true">
+    <div class="modal-card editor-modal-card">
+      <div class="modal-head">
+        <h3 id="editor-modal-title">✏️ Soạn / Chỉnh sửa bài viết</h3>
+        <button class="icon-btn" id="close-editor-modal" aria-label="Đóng">✕</button>
+      </div>
+      <form class="form-grid" id="editor-form">
+        <input type="hidden" id="ed-id" />
+        <div class="field">
+          <label for="ed-title">Tiêu đề bài viết</label>
+          <input type="text" id="ed-title" required placeholder="Nhập tiêu đề bài báo..." />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ed-cat">Chuyên mục</label>
+            <select id="ed-cat">
+              <option value="tin-lop">Tin Lớp</option>
+              <option value="tin-truong">Tin Trường</option>
+              <option value="hoc-tap">Học Tập</option>
+              <option value="giai-tri">Giải Trí</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ed-author">Tác giả / Người đăng</label>
+            <input type="text" id="ed-author" required placeholder="Ban biên tập C1" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ed-date">Ngày đăng</label>
+            <input type="text" id="ed-date" placeholder="VD: 30/12/2026" />
+          </div>
+          <div class="field">
+            <label for="ed-readtime">Thời gian đọc</label>
+            <input type="text" id="ed-readtime" placeholder="VD: 3 phút đọc" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="ed-image">Link / đường dẫn ảnh bìa</label>
+            <input type="text" id="ed-image" placeholder="images/bai-1.webp hoặc https://..." />
+          </div>
+          <div class="field">
+            <label for="ed-caption">Chú thích ảnh bìa</label>
+            <input type="text" id="ed-caption" placeholder="Không bắt buộc" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ed-excerpt">Tóm tắt ngắn (hiện ở trang chủ)</label>
+          <input type="text" id="ed-excerpt" required placeholder="1–2 câu giới thiệu bài viết..." />
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.86rem; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="ed-featured" /> Ghim làm bài nổi bật (Hero đầu trang)
+        </label>
+
+        <!-- Bộ chuyển 2 chế độ giống Wikipedia -->
+        <div class="field">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <label style="margin:0;">Nội dung bài viết</label>
+            <div class="editor-tabs">
+              <button type="button" class="editor-tab-btn active" data-ed-tab="visual">👁️ Trực quan</button>
+              <button type="button" class="editor-tab-btn" data-ed-tab="source">&lt;/&gt; Mã nguồn HTML</button>
+            </div>
+          </div>
+
+          <div id="ed-visual-wrap">
+            <div class="editor-toolbar">
+              <button type="button" class="tb-btn" data-cmd="bold" title="In đậm"><b>B</b></button>
+              <button type="button" class="tb-btn" data-cmd="italic" title="In nghiêng"><i>I</i></button>
+              <button type="button" class="tb-btn" data-cmd="underline" title="Gạch chân"><u>U</u></button>
+              <button type="button" class="tb-btn" data-cmd="h3" title="Tiêu đề phụ">H3</button>
+              <button type="button" class="tb-btn" data-cmd="p" title="Đoạn thường">P</button>
+              <button type="button" class="tb-btn" data-cmd="ul" title="Danh sách">• List</button>
+              <button type="button" class="tb-btn" data-cmd="quote" title="Trích dẫn">❝ Quote</button>
+              <button type="button" class="tb-btn" data-cmd="callout" title="Hộp lưu ý">💡 Lưu ý</button>
+              <button type="button" class="tb-btn" data-cmd="link" title="Chèn liên kết">🔗 Link</button>
+              <button type="button" class="tb-btn" data-cmd="image" title="Chèn ảnh">🖼️ Ảnh</button>
+            </div>
+            <div id="ed-visual" class="editor-visual" contenteditable="true" spellcheck="true"></div>
+          </div>
+
+          <div id="ed-source-wrap" style="display:none;">
+            <textarea id="ed-source" class="editor-source" placeholder="<p>Nhập mã HTML nội dung bài viết...</p>"></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="action-btn" id="ed-delete-btn" style="display:none; color:#e11d48; border-color:rgba(225,29,72,0.35);">🗑️ Xóa bài</button>
+          <div style="display:flex; gap:10px; margin-left:auto; flex-wrap:wrap;">
+            <button type="button" class="action-btn" id="ed-copy-json-btn">Sao chép JSON</button>
+            <button type="submit" class="btn-primary" id="ed-save-btn">💾 Lưu & Xuất bản</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  
   <!-- Thông báo Toast -->
   <div id="toast"></div>
 
@@ -1980,6 +2205,7 @@
             <span>Ban biên tập: Lớp C1 (23–27)</span>
             <span>Cập nhật: Hàng tuần</span>
             <span>Bình luận: Thời gian thực</span>
+            <button id="open-editor-login" style="text-align:left;">🔐 Đăng nhập Ban biên tập</button>
           </div>
         </div>
       </div>
@@ -2110,7 +2336,7 @@
     function mergeLocalAndRemote() {
       const customArticles = readJSON(STORAGE_KEYS.customArticles, []);
       const customPhotos = readJSON(STORAGE_KEYS.customPhotos, []);
-      state.articles = [...customArticles, ...(state.remoteArticles || [])];
+      state.articles = mergePostsWithBase([...customArticles, ...(state.remoteArticles || [])]);
       state.photos = [...customPhotos, ...(state.remotePhotos || [])];
     }
 
@@ -2189,6 +2415,11 @@
 
     /* -------- FIREBASE LAZY LOADER & REALTIME COMMENTS -------- */
     async function ensureFirebase() {
+      const [appMod, fsMod, authMod] = await Promise.all([
+            import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"),
+            import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js")
+          ]);
       if (!fbState.configured) return false;
       if (fbState.ready) return true;
       if (fbState.loading) return fbState.loading;
@@ -2202,6 +2433,12 @@
           const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(FIREBASE_CONFIG);
           fbState.db = fsMod.getFirestore(app);
           fbState.sdk = fsMod;
+          fbState.authMod = authMod;
+          fbState.auth = authMod.getAuth(app);
+          authMod.onAuthStateChanged(fbState.auth, (user) => {
+            editorState.user = user || null;
+            updateEditorUI();
+          });
           fbState.ready = true;
           return true;
         } catch (err) {
@@ -2754,11 +2991,7 @@
       const liked = Boolean(likesStore[id]);
       const likeCount = (article.likes || 0) + (liked ? 1 : 0);
 
-      const contentHTML = (article.content || []).map(block => {
-        const trimmed = block.trim();
-        if (trimmed.startsWith("<")) return trimmed;
-        return `<p>${trimmed}</p>`;
-      }).join("");
+      const contentHTML = sanitizeHTML(articleToHtmlString(article));
 
       const root = document.getElementById("article-detail-root");
       root.innerHTML = `
@@ -2776,6 +3009,10 @@
                 </div>
               </div>
               <button class="action-btn" id="top-share-btn">🔗 Chia sẻ</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="action-btn" id="edit-article-btn" style="display:none;">✏️ Sửa bài</button>
+                <button class="action-btn" id="top-share-btn">🔗 Chia sẻ</button>
+              </div>
             </div>
           </div>
 
@@ -2829,6 +3066,8 @@
       };
       document.getElementById("share-btn").addEventListener("click", copyLink);
       document.getElementById("top-share-btn").addEventListener("click", copyLink);
+      document.getElementById("edit-article-btn").addEventListener("click", () => openArticleEditor(article));
+      updateEditorUI();
       document.getElementById("bottom-back-btn").addEventListener("click", () => showHomeView());
 
       // Kích hoạt bình luận thời gian thực Firebase
@@ -2966,7 +3205,307 @@
         showHomeView(false);
       }
     }
+    /* -------- CHẾ ĐỘ BAN BIÊN TẬP (FIREBASE AUTH + EDITOR 2 TAB) -------- */
+    const editorState = {
+      user: null,
+      activeTab: "visual",
+      remotePostsMap: {} // Lưu các bài ghi đè / tạo mới / đánh dấu xóa từ Firestore "posts"
+    };
 
+    function sanitizeHTML(rawHtml = "") {
+      if (window.DOMPurify) {
+        return window.DOMPurify.sanitize(rawHtml, {
+          USE_PROFILES: { html: true },
+          ADD_ATTR: ["target", "rel"]
+        });
+      }
+      return escapeHTML(rawHtml);
+    }
+
+    function articleToHtmlString(article) {
+      if (article.bodyHtml) return article.bodyHtml;
+      return (article.content || []).map(block => {
+        const t = String(block || "").trim();
+        return t.startsWith("<") ? t : `<p>${t}</p>`;
+      }).join("\n");
+    }
+
+    function formatHtmlReadable(html = "") {
+      return html
+        .replace(/></g, ">\n<")
+        .replace(/<\/(p|h3|blockquote|ul|ol|div)>/gi, "</$1>\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    function updateEditorUI() {
+      const loggedIn = Boolean(editorState.user);
+      const bar = document.getElementById("editor-status-bar");
+      if (bar) bar.classList.toggle("show", loggedIn);
+      const emailEl = document.getElementById("editor-email-label");
+      if (emailEl) emailEl.textContent = editorState.user?.email || "";
+
+      const loginBtn = document.getElementById("open-editor-login");
+      if (loginBtn) {
+        loginBtn.textContent = loggedIn ? "🔓 Ban biên tập (Đã đăng nhập)" : "🔐 Đăng nhập Ban biên tập";
+      }
+
+      const editArticleBtn = document.getElementById("edit-article-btn");
+      if (editArticleBtn) editArticleBtn.style.display = loggedIn ? "inline-flex" : "none";
+    }
+
+    function mergePostsWithBase(baseArticles) {
+      const byId = new Map();
+      baseArticles.forEach(a => byId.set(a.id, a));
+
+      Object.entries(editorState.remotePostsMap).forEach(([id, post]) => {
+        if (post?.deleted) {
+          byId.delete(id);
+        } else {
+          const prev = byId.get(id) || {};
+          byId.set(id, { ...prev, ...post, id });
+        }
+      });
+
+      const merged = Array.from(byId.values());
+      // Đưa bài mới tạo trên Firestore lên đầu
+      const remoteOnly = merged.filter(a => editorState.remotePostsMap[a.id] && !baseArticles.some(b => b.id === a.id));
+      const others = merged.filter(a => !remoteOnly.includes(a));
+      return [...remoteOnly.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0)), ...others];
+    }
+
+    async function subscribeFirestorePosts() {
+      if (!fbState.configured || !(await ensureFirebase())) return;
+      const { collection, onSnapshot } = fbState.sdk;
+      onSnapshot(collection(fbState.db, "posts"), (snap) => {
+        const nextMap = {};
+        snap.forEach(docSnap => {
+          const d = docSnap.data();
+          nextMap[docSnap.id] = {
+            ...d,
+            updatedAtMs: d.updatedAt?.toMillis ? d.updatedAt.toMillis() : (d.updatedAtMs || 0)
+          };
+        });
+        editorState.remotePostsMap = nextMap;
+        mergeLocalAndRemote();
+        renderTicker();
+        renderHero();
+        renderFiltersAndSidebar();
+        renderGrid();
+        if (state.currentArticleId) {
+          const cur = state.articles.find(a => a.id === state.currentArticleId);
+          if (!cur) showHomeView();
+        }
+      }, (err) => console.warn("Không đọc được collection posts:", err));
+    }
+
+    function setEditorTab(tab) {
+      const visualEl = document.getElementById("ed-visual");
+      const sourceEl = document.getElementById("ed-source");
+      if (tab === "source" && editorState.activeTab !== "source") {
+        sourceEl.value = formatHtmlReadable(visualEl.innerHTML);
+      } else if (tab === "visual" && editorState.activeTab !== "visual") {
+        visualEl.innerHTML = sanitizeHTML(sourceEl.value);
+      }
+      editorState.activeTab = tab;
+      document.querySelectorAll("[data-ed-tab]").forEach(b => b.classList.toggle("active", b.dataset.edTab === tab));
+      document.getElementById("ed-visual-wrap").style.display = tab === "visual" ? "block" : "none";
+      document.getElementById("ed-source-wrap").style.display = tab === "source" ? "block" : "none";
+    }
+
+    function openArticleEditor(article = null) {
+      if (!editorState.user) {
+        document.getElementById("login-modal").classList.add("open");
+        return;
+      }
+      document.getElementById("editor-modal-title").textContent = article ? "✏️ Chỉnh sửa bài viết" : "➕ Viết bài báo mới";
+      document.getElementById("ed-id").value = article?.id || "";
+      document.getElementById("ed-title").value = article?.title || "";
+      document.getElementById("ed-cat").value = article?.category || "tin-lop";
+      document.getElementById("ed-author").value = article?.author || "Ban biên tập C1";
+      document.getElementById("ed-date").value = article?.date || new Date().toLocaleDateString("vi-VN");
+      document.getElementById("ed-readtime").value = article?.readTime || "3 phút đọc";
+      document.getElementById("ed-image").value = article?.image || "";
+      document.getElementById("ed-caption").value = article?.caption || "";
+      document.getElementById("ed-excerpt").value = article?.excerpt || "";
+      document.getElementById("ed-featured").checked = Boolean(article?.featured);
+
+      const html = article ? articleToHtmlString(article) : "<p>Viết nội dung bài báo tại đây...</p>";
+      document.getElementById("ed-visual").innerHTML = sanitizeHTML(html);
+      document.getElementById("ed-source").value = formatHtmlReadable(html);
+      document.getElementById("ed-delete-btn").style.display = article ? "inline-flex" : "none";
+
+      setEditorTab("visual");
+      document.getElementById("editor-modal").classList.add("open");
+    }
+
+    function buildEditorPostPayload() {
+      const title = document.getElementById("ed-title").value.trim();
+      const rawHtml = editorState.activeTab === "source"
+        ? document.getElementById("ed-source").value
+        : document.getElementById("ed-visual").innerHTML;
+      const bodyHtml = sanitizeHTML(rawHtml);
+      const id = document.getElementById("ed-id").value.trim() || `${slugify(title)}-${Date.now().toString().slice(-4)}`;
+      const cat = document.getElementById("ed-cat").value;
+      const gradients = {
+        "tin-lop": "linear-gradient(135deg, #059669 0%, #0ea5e9 100%)",
+        "tin-truong": "linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%)",
+        "hoc-tap": "linear-gradient(135deg, #6d28d9 0%, #2563eb 100%)",
+        "giai-tri": "linear-gradient(135deg, #e11d48 0%, #f97316 100%)"
+      };
+      return {
+        id,
+        category: cat,
+        featured: document.getElementById("ed-featured").checked,
+        title,
+        excerpt: document.getElementById("ed-excerpt").value.trim(),
+        author: document.getElementById("ed-author").value.trim() || "Ban biên tập C1",
+        date: document.getElementById("ed-date").value.trim() || new Date().toLocaleDateString("vi-VN"),
+        readTime: document.getElementById("ed-readtime").value.trim() || "3 phút đọc",
+        image: document.getElementById("ed-image").value.trim(),
+        caption: document.getElementById("ed-caption").value.trim(),
+        gradient: gradients[cat],
+        coverIcon: CATEGORIES[cat]?.icon || "📰",
+        bodyHtml,
+        updatedBy: editorState.user?.email || "Ban biên tập",
+        deleted: false
+      };
+    }
+
+    function bindEditorEvents() {
+      const loginModal = document.getElementById("login-modal");
+      const editorModal = document.getElementById("editor-modal");
+
+      document.getElementById("open-editor-login").addEventListener("click", () => {
+        if (editorState.user) openArticleEditor(null);
+        else loginModal.classList.add("open");
+      });
+      document.getElementById("close-login-modal").addEventListener("click", () => loginModal.classList.remove("open"));
+      loginModal.addEventListener("click", (e) => { if (e.target === loginModal) loginModal.classList.remove("open"); });
+
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const btn = document.getElementById("login-submit-btn");
+        btn.disabled = true;
+        btn.textContent = "Đang đăng nhập...";
+        try {
+          const ok = await ensureFirebase();
+          if (!ok) throw new Error("Chưa kết nối được Firebase");
+          await fbState.authMod.signInWithEmailAndPassword(fbState.auth, email, password);
+          loginModal.classList.remove("open");
+          e.target.reset();
+          showToast("✅ Đã đăng nhập quyền Ban biên tập!");
+        } catch (err) {
+          console.error(err);
+          showToast("Sai email/mật khẩu hoặc chưa bật Email/Password trên Firebase!");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Đăng nhập";
+        }
+      });
+
+      document.getElementById("bar-new-post").addEventListener("click", () => openArticleEditor(null));
+      document.getElementById("bar-logout-btn").addEventListener("click", async () => {
+        if (fbState.auth && fbState.authMod) {
+          await fbState.authMod.signOut(fbState.auth);
+          showToast("Đã đăng xuất Ban biên tập.");
+        }
+      });
+
+      document.getElementById("close-editor-modal").addEventListener("click", () => editorModal.classList.remove("open"));
+      editorModal.addEventListener("click", (e) => { if (e.target === editorModal) editorModal.classList.remove("open"); });
+
+      document.querySelectorAll("[data-ed-tab]").forEach(btn => {
+        btn.addEventListener("click", () => setEditorTab(btn.dataset.edTab));
+      });
+
+      // Thanh công cụ Trực quan
+      document.querySelectorAll(".tb-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const visual = document.getElementById("ed-visual");
+          visual.focus();
+          const cmd = btn.dataset.cmd;
+          if (cmd === "bold" || cmd === "italic" || cmd === "underline") {
+            document.execCommand(cmd, false, null);
+          } else if (cmd === "h3") {
+            document.execCommand("formatBlock", false, "<h3>");
+          } else if (cmd === "p") {
+            document.execCommand("formatBlock", false, "<p>");
+          } else if (cmd === "ul") {
+            document.execCommand("insertUnorderedList", false, null);
+          } else if (cmd === "quote") {
+            document.execCommand("formatBlock", false, "<blockquote>");
+          } else if (cmd === "callout") {
+            document.execCommand("insertHTML", false, `<div class="reader-callout"><strong>📌 Lưu ý:</strong> Nhập nội dung nổi bật...</div><p></p>`);
+          } else if (cmd === "link") {
+            const url = prompt("Dán đường dẫn liên kết (https://...):");
+            if (url && isSafeUrl(url)) document.execCommand("createLink", false, url.trim());
+          } else if (cmd === "image") {
+            const url = prompt("Dán đường dẫn ảnh (images/... hoặc https://...):");
+            if (url && isSafeUrl(url)) {
+              const alt = prompt("Mô tả ngắn cho ảnh (không bắt buộc):") || "";
+              document.execCommand("insertHTML", false, `<img src="${escapeHTML(url.trim())}" alt="${escapeHTML(alt)}" loading="lazy" />`);
+            }
+          }
+        });
+      });
+
+      // Lưu bài lên Firestore "posts"
+      document.getElementById("editor-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!editorState.user) return showToast("Vui lòng đăng nhập Ban biên tập!");
+        const btn = document.getElementById("ed-save-btn");
+        btn.disabled = true;
+        btn.textContent = "Đang lưu...";
+        try {
+          await ensureFirebase();
+          const payload = buildEditorPostPayload();
+          const { doc, setDoc, serverTimestamp } = fbState.sdk;
+          await setDoc(doc(fbState.db, "posts", payload.id), {
+            ...payload,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+          editorModal.classList.remove("open");
+          showToast("✅ Đã lưu & xuất bản bài viết!");
+          setTimeout(() => openArticle(payload.id), 200);
+        } catch (err) {
+          console.error(err);
+          showToast(err?.code === "permission-denied"
+            ? "Tài khoản này chưa được cấp User UID trong Firestore Rules!"
+            : "Không lưu được bài viết lên Firebase.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "💾 Lưu & Xuất bản";
+        }
+      });
+
+      // Xóa bài (đánh dấu deleted: true để ẩn cả bài gốc trong articles.json)
+      document.getElementById("ed-delete-btn").addEventListener("click", async () => {
+        const id = document.getElementById("ed-id").value.trim();
+        if (!id || !confirm("Bạn chắc chắn muốn xóa bài viết này khỏi bảng tin?")) return;
+        try {
+          const { doc, setDoc, serverTimestamp } = fbState.sdk;
+          await setDoc(doc(fbState.db, "posts", id), { deleted: true, updatedAt: serverTimestamp() }, { merge: true });
+          editorModal.classList.remove("open");
+          showToast("🗑️ Đã xóa bài viết!");
+          showHomeView();
+        } catch (err) {
+          console.error(err);
+          showToast("Không xóa được bài (kiểm tra quyền Firestore Rules).");
+        }
+      });
+
+      // Sao chép JSON dự phòng
+      document.getElementById("ed-copy-json-btn").addEventListener("click", async () => {
+        const payload = buildEditorPostPayload();
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(payload, null, 2) + ",");
+          showToast("Đã sao chép JSON bài viết!");
+        } catch { showToast("Không sao chép tự động được."); }
+      });
+    }
     async function init() {
       await loadData(true);
       applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "light");
@@ -3120,6 +3659,8 @@
         showToast("📸 Đã thêm ảnh xem thử vào Album Kỷ Yếu!");
       });
 
+      bindEditorEvents();
+      subscribeFirestorePosts();
       window.addEventListener("hashchange", handleHash);
       if (window.location.hash) handleHash();
     }
