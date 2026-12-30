@@ -2029,303 +2029,15 @@
 
     const GALLERY_PAGE_SIZE = 12; // Mỗi lần hiện 12 ảnh cho nhẹ máy, bấm "Xem thêm" để tải tiếp
 
-    const GALLERY_PHOTOS = [
-      {
-        id: "ky-yeu-tap-the-1",
-        album: "ky-yeu",
-        title: "Ảnh tập thể C1 trước sân trường nắng đẹp",
-        credit: "Ban biên tập C1",
-        date: "12/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #0f766e 0%, #2563eb 60%, #4f46e5 100%)",
-        coverIcon: "🎓"
-      },
-      {
-        id: "ky-yeu-hanh-lang",
-        album: "ky-yeu",
-        title: "Góc hành lang quen thuộc giờ ra chơi",
-        credit: "Ai đó 1 • Tổ 1",
-        date: "12/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #d97706 0%, #ea580c 55%, #db2777 100%)",
-        coverIcon: "📸"
-      },
-      {
-        id: "van-nghe-20-11",
-        album: "van-nghe",
-        title: "Tiết mục văn nghệ bùng nổ của C1 trên sân khấu",
-        credit: "Đội văn nghệ",
-        date: "11/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #7c3aed 0%, #c026d3 55%, #e11d48 100%)",
-        coverIcon: "🎤"
-      },
-      {
-        id: "hoat-dong-sinh-nhat",
-        album: "hoat-dong",
-        title: "Tổ chức sinh nhật tập thể cuối học kỳ",
-        credit: "Tổ 2 • C1",
-        date: "11/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #059669 0%, #0ea5e9 100%)",
-        coverIcon: "🎂"
-      },
-      {
-        id: "hau-truong-tap-duot",
-        album: "hau-truong",
-        title: "Hậu trường tập nhảy không nhịn được cười",
-        credit: "Ai đó 2",
-        date: "11/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #e11d48 0%, #f97316 100%)",
-        coverIcon: "🤣"
-      },
-      {
-        id: "van-nghe-hoi-thao",
-        album: "van-nghe",
-        title: "Cả lớp cổ vũ hết mình trận bóng đá giao hữu",
-        credit: "Ban thể thao",
-        date: "10/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #1d4ed8 0%, #0284c7 60%, #059669 100%)",
-        coverIcon: "⚽"
-      },
-      {
-        id: "ky-yeu-lop-hoc",
-        album: "ky-yeu",
-        title: "Những chiếc bàn gỗ đầy ắp kỷ niệm khóa 23–27",
-        credit: "Ai đó 3",
-        date: "10/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #334155 0%, #1e40af 60%, #4338ca 100%)",
-        coverIcon: "🎈"
-      },
-      {
-        id: "hoat-dong-on-tap",
-        album: "hoat-dong",
-        title: "Buổi học nhóm ôn thi cuối kỳ tại thư viện",
-        credit: "Tổ Học Tập",
-        date: "09/2026",
-        thumb: "",
-        image: "",
-        gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #06b6d4 100%)",
-        coverIcon: "📚"
-      },
-      {
-       id: "hieu",
-       album: "thanh-vien",
-       title: "Ảnh Hiếu (ảnh đầu tiên được đăng)",
-       credit: "Vinh",
-       date: "12/2026",
-       image: "images/anhhieu1.webp",
-      },
-      {
-      id: "quocanh-quangviet",
-       album: "thanh-vien",
-       title: "Quốc Anh x Quang Việt",
-       credit: "Vinh",
-       date: "12/2026",
-       image: "images/quocanh-quangviet.jfif",
-      },
-      {
-      id: "vanduc-dinhvuong",
-       album: "thanh-vien",
-       title: "Văn Đức x Đình Vương",
-       credit: "Vinh",
-       date: "12/2026",
-       image: "images/vanduc-dinhvuong.jfif",
-      }
-    ];
+    const GALLERY_PHOTOS = [];
 
     const UPCOMING_EVENTS = [
-      { day: "05", month: "Thg 1", title: "Chốt đề cương ôn tập đầu năm", note: "Cập nhật tại nhóm Học Tập" },
-      { day: "12", month: "Thg 1", title: "Họp lớp bình chọn áo & kỷ yếu", note: "Sinh hoạt lớp • Phòng C1" },
-      { day: "24", month: "Thg 1", title: "Tổng kết hoạt động mùa xuân", note: "Sân trường chính • 07:30" }
+      { day: "00", month: "Thg 0", title: "TBA", note: "TBA" },
+      { day: "00", month: "Thg 0", title: "TBA", note: "TBA" },
+      { day: "00", month: "Thg 0", title: "TBA", note: "TBA" }
     ];
 
-    const ARTICLES = [
-      {
-        id: "hanh-trinh-c1-23-27",
-        category: "tin-lop",
-        featured: true,
-        title: "Hành trình C1 khóa 23–27: Từ những ngày đầu bỡ ngỡ đến những kỷ niệm chẳng thể nào quên",
-        excerpt: "Bốn năm đồng hành đang dần đi vào chặng nước rút đẹp nhất. Cùng nhìn lại những dấu ấn nổi bật của tập thể C1 và kế hoạch bùng nổ cho học kỳ cuối.",
-        author: "Ban biên tập C1",
-        date: "29/12/2026",
-        readTime: "4 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #0f766e 0%, #2563eb 55%, #4f46e5 100%)",
-        coverIcon: "📸",
-        caption: "Ảnh minh họa chuyên đề: Hành trình thanh xuân rực rỡ của C1 (23–27).",
-        likes: 42,
-        content: [
-          "Thời gian trôi nhanh hơn chúng ta vẫn tưởng. Nhìn lại ngày đầu tiên bước chân vào lớp C1 của niên khóa 23–27, chẳng ai nghĩ những gương mặt còn rụt rè hôm ấy giờ lại thân thiết và ồn ào đến thế mỗi giờ ra chơi.",
-          "<h3>Những khoảnh khắc khiến cả lớp tự hào</h3>",
-          "<ul><li><strong>Tinh thần đồng đội hết mình:</strong> Dù là hội thao, văn nghệ hay trực nhật cuối tuần, chỉ cần cả lớp đồng lòng là không gì làm khó được C1.</li><li><strong>Cùng nhau vượt qua mùa kiểm tra:</strong> Những buổi chia sẻ ghi chép, giảng bài chéo giữa các tổ đã giúp nhiều bạn bứt phá ngoạn mục.</li><li><strong>Tiếng cười mỗi ngày:</strong> Từ những câu nói bất hủ giờ giải lao đến chiếc bảng tin đầy ắp chuyện bên lề.</li></ul>",
-          "<blockquote>“Điều quý giá nhất sau khóa 23–27 không chỉ là điểm số trên giấy, mà là chúng ta đã từng có một tập thể C1 thật đáng nhớ.”</blockquote>",
-          "<div class='reader-callout'><strong>📌 Gợi ý đóng góp:</strong> Bạn đang giữ ảnh dìm, ảnh kỷ niệm hay câu chuyện vui về lớp? Vào mục <strong>Album</strong> để đóng góp ảnh ngay nhé!</div>",
-          "Chặng đường phía trước vẫn còn nhiều mục tiêu quan trọng. Mong cả lớp giữ vững phong độ, hỗ trợ lẫn nhau thật tốt và tận hưởng trọn vẹn từng ngày cuối cùng của niên khóa 23–27!"
-        ]
-      },
-      {
-        id: "binh-chon-ao-lop-ky-yeu",
-        category: "tin-lop",
-        featured: true,
-        title: "Mở bình chọn concept ảnh kỷ yếu & mẫu áo lớp phiên bản đặc biệt 23–27",
-        excerpt: "Lớp mình đã tổng hợp 3 ý tưởng siêu chất cho bộ ảnh kỷ yếu và áo kỷ niệm. Xem ngay để chọn ra phong cách đúng chất C1 nhất!",
-        author: "Ai đó 1 • Tổ 1",
-        date: "27/12/2026",
-        readTime: "3 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #059669 0%, #10b981 55%, #0284c7 100%)",
-        coverIcon: "👕",
-        caption: "Ba phương án màu sắc và phong cách đang dẫn đầu bình chọn của C1.",
-        likes: 31,
-        content: [
-          "Sau gần một tuần thu thập ý kiến từ 4 tổ, ban cán sự đã lọc ra 3 concept được đề xuất nhiều nhất để cả lớp cùng bỏ phiếu chính thức.",
-          "<h3>3 Concept đang được yêu thích nhất</h3>",
-          "<ul><li><strong>Phương án 1 – Thanh xuân học đường tối giản:</strong> Tông trắng – xanh navy cổ điển, chụp tại sân trường và hành lang lớp học quen thuộc.</li><li><strong>Phương án 2 – Retro Film 90s:</strong> Phối màu ấm, phụ kiện máy ảnh film và áo khoác đồng bộ tạo cảm giác hoài niệm siêu nghệ.</li><li><strong>Phương án 3 – Năng động ngoài trời:</strong> Dã ngoại công viên kết hợp áo lớp màu kem in logo C1 23–27 nhỏ gọn phía ngực.</li></ul>",
-          "<div class='reader-callout'><strong>⏰ Hạn chốt bình chọn:</strong> Trước 20h00 ngày 12/01. Đừng quên nêu thêm đề xuất slogan ngắn dưới lưng áo!</div>",
-          "Kết quả cuối cùng sẽ được công bố ngay trong buổi sinh hoạt lớp tuần tới kèm báo giá dự kiến minh bạch cho từng bạn."
-        ]
-      },
-      {
-        id: "tong-ket-phong-trao-truong",
-        category: "tin-truong",
-        featured: true,
-        title: "Điểm nhanh hoạt động nổi bật của trường & lịch sự kiện đầu năm 2027",
-        excerpt: "Tổng hợp thành tích thi đua học kỳ vừa qua cùng danh sách các cuộc thi, chương trình ngoại khóa đáng chú ý sắp diễn ra.",
-        author: "Ban thông tin",
-        date: "26/12/2026",
-        readTime: "3 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%)",
-        coverIcon: "🏆",
-        caption: "Không khí thi đua sôi nổi khắp các khối lớp trong toàn trường.",
-        likes: 24,
-        content: [
-          "Học kỳ vừa qua khép lại với hàng loạt hoạt động sôi nổi từ học thuật đến thể thao. Nhà trường đánh giá cao tinh thần tích cực và sáng tạo của toàn khóa 23–27.",
-          "<h3>Các mốc thời gian cần lưu ý</h3>",
-          "<ul><li><strong>Tuần đầu tháng 1:</strong> Phát động phong trào thi đua học kỳ mới và đăng ký câu lạc bộ năng khiếu.</li><li><strong>Giữa tháng 1:</strong> Vòng loại giải thể thao liên lớp và hội thi sáng tạo nội dung truyền thông.</li><li><strong>Cuối tháng 1:</strong> Chương trình giao lưu văn nghệ chào xuân toàn trường.</li></ul>",
-          "Ban biên tập C1 sẽ tiếp tục bám sát các thông báo chính thức từ bảng tin trường để cập nhật sớm nhất cho lớp mình không bỏ lỡ bất kỳ quyền lợi hay lịch đăng ký nào."
-        ]
-      },
-      {
-        id: "meo-on-tap-nuoc-rut",
-        category: "hoc-tap",
-        featured: false,
-        title: "Bí kíp ôn tập nước rút: Ghi chép Cornell kết hợp Pomodoro giúp nhớ lâu hơn",
-        excerpt: "Thay vì học dồn suốt đêm trước ngày kiểm tra, thử ngay quy trình ôn tập gọn nhẹ 25/5 và cách tóm tắt ý chính trên một trang giấy.",
-        author: "Ai đó 2 • Góc Học Tập",
-        date: "24/12/2026",
-        readTime: "5 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #2563eb 100%)",
-        coverIcon: "🧠",
-        caption: "Tối ưu thời gian tự học để vẫn kịp nghỉ ngơi đủ giấc.",
-        likes: 37,
-        content: [
-          "Nhiều bạn vẫn giữ thói quen đọc đi đọc lại giáo trình nhưng đến lúc làm bài lại quên mất ý trọng tâm. Nguyên nhân thường đến từ việc học thụ động.",
-          "<h3>1. Chia nhỏ phiên học theo Pomodoro</h3>",
-          "<p>Đặt hẹn giờ 25 phút tập trung hoàn toàn (để điện thoại sang chế độ không làm phiền), sau đó nghỉ đúng 5 phút để đứng dậy vươn vai và uống nước. Lặp lại 4 chu kỳ thì nghỉ dài 15 phút.</p>",
-          "<h3>2. Phương pháp tự hỏi – đáp Active Recall</h3>",
-          "<p>Gấp vở lại và tự viết ra 3–5 ý quan trọng nhất vừa học. Phần nào chưa nhớ thì mới mở sách kiểm tra lại. Cách này giúp não bộ ghi nhớ sâu hơn gấp nhiều lần so với chép lại nguyên văn.</p>",
-          "<blockquote>“Học thông minh không phải là ngồi trước bàn suốt 6 tiếng, mà là thật sự tập trung trọn vẹn trong 2 tiếng chất lượng.”</blockquote>"
-        ]
-      },
-      {
-        id: "nhung-cau-noi-bat-hu-c1",
-        category: "giai-tri",
-        featured: false,
-        title: "Góc giải trí bên lề: Tuyển tập những khoảnh khắc 'khó đỡ' nhất phòng học C1",
-        excerpt: "Đọc xong đảm bảo bật cười! Từ chuyện ngủ gật tỉnh như sáo khi bị gọi tên đến những màn tung hứng duyên dáng giữa các tổ.",
-        author: "Ẩn danh C1",
-        date: "22/12/2026",
-        readTime: "3 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #be123c 0%, #e11d48 55%, #f97316 100%)",
-        coverIcon: "🤣",
-        caption: "Chuyên mục xả stress nhẹ nhàng mỗi dịp cuối tuần.",
-        likes: 58,
-        content: [
-          "Cứ mỗi khi mùa thi căng thẳng qua đi, phòng học C1 lại trở thành một 'trạm giải trí' chính hiệu không thiếu tiếng cười.",
-          "<h3>Top 3 tình huống quen thuộc nhất lớp</h3>",
-          "<ul><li><strong>Màn 'mở sách thần tốc':</strong> Tiếng bước chân ngoài hành lang vừa vang lên, cả dãy cuối đồng loạt chuyển sang tư thế học bài chăm chỉ nhất lịch sử.</li><li><strong>Lời hứa đầu tuần:</strong> “Tuần này nhất định không để bài tập dồn đến tối chủ nhật” — và kết quả ai cũng biết rồi đấy!</li><li><strong>Đại hội mượn bút:</strong> Bút bi xanh luôn có khả năng dịch chuyển tức thời sang bàn khác chỉ sau một tiết học.</li></ul>",
-          "<p>Nếu bạn có mẩu chuyện vui hay biệt danh hài hước nào muốn lên sóng số tới, đừng ngại gửi vào nút <strong>Gửi tin</strong> ở góc phải màn hình nhé (có thể ghi ẩn danh!).</p>"
-        ]
-      },
-      {
-        id: "tong-hop-de-cuong-hk",
-        category: "hoc-tap",
-        featured: false,
-        title: "Checklist chuẩn bị tài liệu & nhóm học kèm chéo cho các môn trọng tâm",
-        excerpt: "Tổng hợp các đầu mục cần ôn kỹ và lịch học nhóm tự nguyện cuối tuần dành cho những bạn muốn kéo điểm lên nhanh.",
-        author: "Tổ Học Tập C1",
-        date: "19/12/2026",
-        readTime: "4 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #8b5cf6 100%)",
-        coverIcon: "📝",
-        caption: "Cùng nhau học tốt để không ai bị bỏ lại phía sau.",
-        likes: 29,
-        content: [
-          "Nhằm hỗ trợ các bạn nắm chắc kiến thức trước đợt đánh giá tiếp theo, Tổ Học Tập đã lên kế hoạch phân công tóm tắt bài theo từng tổ.",
-          "<h3>3 bước hoàn thành checklist nhẹ nhàng</h3>",
-          "<ul><li>Ghi chú rõ các phần kiến thức hay nhầm lẫn hoặc dạng bài thường xuyên xuất hiện.</li><li>Làm ít nhất 2 đề luyện tập bấm giờ như thi thật để kiểm soát tâm lý phòng thi.</li><li>Chụp lại câu hỏi khó gửi lên nhóm lớp để các bạn học mạnh môn đó hỗ trợ giải đáp.</li></ul>",
-          "<div class='reader-callout'><strong>💡 Mẹo nhỏ:</strong> Hãy đánh dấu ưu tiên từ môn yếu nhất đến môn tự tin nhất để phân bổ năng lượng hợp lý.</div>"
-        ]
-      },
-      {
-        id: "playlist-lofi-phim-cuoi-tuan",
-        category: "giai-tri",
-        featured: false,
-        title: "Gợi ý playlist nhạc chill & phim nhẹ nhàng giúp 'sạc pin' dịp cuối tuần",
-        excerpt: "Đừng quên nghỉ ngơi đúng nghĩa sau những giờ học căng thẳng. Đây là list gợi ý vừa thư giãn vừa truyền cảm hứng cho bạn.",
-        author: "Ai đó 3 • Giải Trí",
-        date: "17/12/2026",
-        readTime: "3 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #db2777 0%, #f43f5e 55%, #fb923c 100%)",
-        coverIcon: "🎬",
-        caption: "Một chút nhạc dịu nhẹ để buổi tối cuối tuần thêm trọn vẹn.",
-        likes: 34,
-        content: [
-          "Học tập chăm chỉ là tốt, nhưng biết cách nghỉ ngơi khoa học mới giúp bạn đi đường dài mà không bị kiệt sức.",
-          "<h3>Gợi ý âm nhạc khi ôn bài</h3>",
-          "<ul><li><strong>Nhạc Lofi Beats / Piano không lời:</strong> Giúp che đi tạp âm bên ngoài mà không làm bạn bị phân tâm bởi lời bài hát.</li><li><strong>Indie Việt nhẹ nhàng:</strong> Tuyệt vời để nghe khi dọn phòng, viết nhật ký hoặc đi dạo buổi chiều.</li></ul>",
-          "<h3>Chủ đề phim đáng xem cùng bạn thân</h3>",
-          "<p>Các bộ phim thanh xuân vườn trường, phim hoạt hình giàu cảm xúc hoặc tài liệu khám phá thiên nhiên sẽ mang lại năng lượng tích cực rất dễ chịu để bắt đầu tuần mới đầy hứng khởi!</p>"
-        ]
-      },
-      {
-        id: "thong-bao-an-toan-thong-tin",
-        category: "tin-truong",
-        featured: false,
-        title: "Lưu ý nhanh về lịch sinh hoạt câu lạc bộ & quy định đồng phục mới",
-        excerpt: "Cập nhật một vài thay đổi nhỏ về khung giờ sinh hoạt ngoại khóa và nhắc nhở chung cho các bạn khi tham gia sự kiện tại trường.",
-        author: "Ban thông tin",
-        date: "15/12/2026",
-        readTime: "2 phút đọc",
-        image: "",
-        gradient: "linear-gradient(135deg, #0369a1 0%, #2563eb 60%, #4f46e5 100%)",
-        coverIcon: "📢",
-        caption: "Nắm rõ lịch trình để không đi nhầm giờ hoặc quên đồ cần thiết.",
-        likes: 18,
-        content: [
-          "Từ tuần này, một số câu lạc bộ năng khiếu và thể thao sẽ điều chỉnh nhẹ khung giờ tập luyện sang buổi chiều để tránh trùng lịch học tăng cường.",
-          "<h3>Những điều cần nhớ</h3>",
-          "<ul><li>Kiểm tra lại thông báo nhóm CLB trước khi di chuyển đến phòng sinh hoạt.</li><li>Đeo thẻ và mặc đúng trang phục quy định khi tham gia các hoạt động chính khóa.</li><li>Giữ gìn vệ sinh chung khu vực lớp học và sân trường sau mỗi sự kiện.</li></ul>",
-          "<p>Chúc cả lớp một tuần mới nhiều năng lượng và thật nhiều niềm vui!</p>"
-        ]
-      }
-    ];
+    const ARTICLES = [];
 
     /* ============================================================
        3. LOGIC GIAO DIỆN, ALBUM & FIREBASE REALTIME
@@ -2394,11 +2106,42 @@
       showToast._timer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
-    function loadData() {
+    function mergeLocalAndRemote() {
       const customArticles = readJSON(STORAGE_KEYS.customArticles, []);
       const customPhotos = readJSON(STORAGE_KEYS.customPhotos, []);
-      state.articles = [...customArticles, ...ARTICLES];
-      state.photos = [...customPhotos, ...GALLERY_PHOTOS];
+      state.articles = [...customArticles, ...(state.remoteArticles || [])];
+      state.photos = [...customPhotos, ...(state.remotePhotos || [])];
+    }
+
+    async function loadData(forceFetch = false) {
+      if (!forceFetch && state.remoteArticles && state.remotePhotos) {
+        mergeLocalAndRemote();
+        return;
+      }
+
+      const [articlesRes, photosRes] = await Promise.allSettled([
+        fetch("./articles.json", { cache: "no-cache" }).then(r => {
+          if (!r.ok) throw new Error(`articles.json HTTP ${r.status}`);
+          return r.json();
+        }),
+        fetch("./photos.json", { cache: "no-cache" }).then(r => {
+          if (!r.ok) throw new Error(`photos.json HTTP ${r.status}`);
+          return r.json();
+        })
+      ]);
+
+      state.remoteArticles = articlesRes.status === "fulfilled" && Array.isArray(articlesRes.value)
+        ? articlesRes.value
+        : (typeof ARTICLES !== "undefined" ? ARTICLES : []);
+
+      state.remotePhotos = photosRes.status === "fulfilled" && Array.isArray(photosRes.value)
+        ? photosRes.value
+        : (typeof GALLERY_PHOTOS !== "undefined" ? GALLERY_PHOTOS : []);
+
+      if (articlesRes.status === "rejected") console.warn("Lỗi tải articles.json:", articlesRes.reason);
+      if (photosRes.status === "rejected") console.warn("Lỗi tải photos.json:", photosRes.reason);
+
+      mergeLocalAndRemote();
     }
 
     function getLikeState() { return readJSON(STORAGE_KEYS.likes, {}); }
@@ -3223,8 +2966,8 @@
       }
     }
 
-    function init() {
-      loadData();
+    async function init() {
+      await loadData(true);
       applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "light");
       renderDate();
       renderTicker();
