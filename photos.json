@@ -22,48 +22,36 @@
     "coverIcon": "📸"
   },
   {
-    "id": "van-nghe-20-11",
+    "id": "van-nghe-khai-giang-1",
     "album": "van-nghe",
-    "title": "Tiết mục văn nghệ bùng nổ của C1 trên sân khấu",
+    "title": "Tiết mục văn nghệ (ad chẳng biết nói gì) của C1 trên sân khấu (1)",
     "credit": "Đội văn nghệ",
-    "date": "11/2026",
-    "thumb": "",
-    "image": "",
-    "gradient": "linear-gradient(135deg, #7c3aed 0%, #c026d3 55%, #e11d48 100%)",
-    "coverIcon": "🎤"
+    "date": "09/2026",
+    "image": "images/van-nghe-khai-giang_1.jpg"
   },
   {
-    "id": "hoat-dong-sinh-nhat",
-    "album": "hoat-dong",
-    "title": "Tổ chức sinh nhật tập thể cuối học kỳ",
-    "credit": "Tổ 2 • C1",
-    "date": "11/2026",
-    "thumb": "",
-    "image": "",
-    "gradient": "linear-gradient(135deg, #059669 0%, #0ea5e9 100%)",
-    "coverIcon": "🎂"
-  },
-  {
-    "id": "hau-truong-tap-duot",
-    "album": "hau-truong",
-    "title": "Hậu trường tập nhảy không nhịn được cười",
-    "credit": "Ai đó 2",
-    "date": "11/2026",
-    "thumb": "",
-    "image": "",
-    "gradient": "linear-gradient(135deg, #e11d48 0%, #f97316 100%)",
-    "coverIcon": "🤣"
-  },
-  {
-    "id": "van-nghe-hoi-thao",
+    "id": "van-nghe-khai-giang-2",
     "album": "van-nghe",
-    "title": "Cả lớp cổ vũ hết mình trận bóng đá giao hữu",
-    "credit": "Ban thể thao",
-    "date": "10/2026",
-    "thumb": "",
-    "image": "",
-    "gradient": "linear-gradient(135deg, #1d4ed8 0%, #0284c7 60%, #059669 100%)",
-    "coverIcon": "⚽"
+    "title": "Tiết mục văn nghệ (ad chẳng biết nói gì) của C1 trên sân khấu (2)",
+    "credit": "Đội văn nghệ",
+    "date": "09/2026",
+    "image": "images/van-nghe-khai-giang_2.jpg"
+  },
+  {
+    "id": "hoat-dong-trung-thu",
+    "album": "hoat-dong",
+    "title": "Tổ chức Tết Trung thu (không tìm thấy ad đâu :))",
+    "credit": "9C1",
+    "date": "09/2026",
+    "image": "images/trung-thu-9c1.jpg"
+  },
+  {
+    "id": "hau-truong-trung-thu",
+    "album": "hau-truong",
+    "title": "Bánh 😶",
+    "credit": "TBA",
+    "date": "09/2026",
+    "image": "images/banh(trung-thu).jpg"
   },
   {
     "id": "ky-yeu-lop-hoc",
@@ -75,17 +63,6 @@
     "image": "",
     "gradient": "linear-gradient(135deg, #334155 0%, #1e40af 60%, #4338ca 100%)",
     "coverIcon": "🎈"
-  },
-  {
-    "id": "hoat-dong-on-tap",
-    "album": "hoat-dong",
-    "title": "Buổi học nhóm ôn thi cuối kỳ tại thư viện",
-    "credit": "Tổ Học Tập",
-    "date": "09/2026",
-    "thumb": "",
-    "image": "",
-    "gradient": "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #06b6d4 100%)",
-    "coverIcon": "📚"
   },
   {
     "id": "hieu",
