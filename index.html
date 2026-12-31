@@ -1775,6 +1775,232 @@
       margin-top: 16px;
     }
     .students-grid .member-avatar { width: 42px; height: 42px; font-size: 0.85rem; }
+    /* ============================
+       TRANG TRÍ TẾT ĐINH MÙI 2027
+    ============================ */
+    html[data-tet="on"] .ticker-bar {
+      background: linear-gradient(90deg, #7f1d1d, #b91c1c, #991b1b);
+      border-bottom-color: rgba(253, 224, 71, 0.35);
+    }
+    html[data-tet="on"] .ticker-label {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #7f1d1d;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+    }
+    html[data-tet="on"] .ticker-label .pulse-dot { background: #7f1d1d; }
+    html[data-tet="on"] .hero-intro h1 span {
+      background: linear-gradient(120deg, #dc2626, #ea580c, #eab308);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-tet="on"] .brand-badge {
+      background: linear-gradient(135deg, #dc2626, #f59e0b);
+    }
+    html[data-tet="on"] .section-title::before {
+      background: linear-gradient(180deg, #dc2626, #f59e0b);
+    }
+
+    /* Banner đếm ngược Tết */
+    .tet-banner {
+      margin: 22px 0 0;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(120deg, #991b1b 0%, #dc2626 55%, #b45309 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 12px 30px rgba(153, 27, 27, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+    .tet-banner::after {
+      content: "福";
+      position: absolute;
+      right: 18px;
+      top: -12px;
+      font-size: 5.5rem;
+      font-weight: 800;
+      color: rgba(253, 224, 71, 0.12);
+      pointer-events: none;
+    }
+    .tet-banner-left { position: relative; z-index: 1; }
+    .tet-banner-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tet-banner-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 2px;
+    }
+    .tet-countdown {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+    .tet-time-box {
+      min-width: 54px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(253, 224, 71, 0.3);
+      text-align: center;
+      line-height: 1.1;
+    }
+    .tet-time-box strong { display: block; font-size: 1.15rem; color: #fef08a; }
+    .tet-time-box span { font-size: 0.65rem; text-transform: uppercase; opacity: 0.88; }
+    .tet-lixi-cta {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #7f1d1d;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+    .tet-lixi-cta:hover { transform: translateY(-2px) scale(1.03); }
+
+    /* Hoa đào & hoa mai rơi nhẹ */
+    #tet-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 90;
+    }
+    .tet-petal {
+      position: fixed;
+      top: -36px;
+      font-size: 16px;
+      opacity: 0.82;
+      animation: tetFall linear infinite;
+      will-change: transform;
+      user-select: none;
+    }
+    @keyframes tetFall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.78; }
+      100% { transform: translate3d(var(--tet-drift, 45px), 108vh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    /* Đèn lồng 2 bên lề (chỉ hiện trên màn hình lớn >= 1180px) */
+    .tet-lantern {
+      position: fixed;
+      top: 112px;
+      width: 44px;
+      z-index: 80;
+      pointer-events: none;
+      transform-origin: top center;
+      animation: tetSway 3.6s ease-in-out infinite alternate;
+      display: none;
+      filter: drop-shadow(0 8px 14px rgba(185, 28, 28, 0.35));
+    }
+    .tet-lantern.left { left: 14px; }
+    .tet-lantern.right { right: 14px; animation-delay: -1.8s; }
+    @keyframes tetSway {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+    @media (min-width: 1180px) {
+      html[data-tet="on"] .tet-lantern { display: block; }
+    }
+
+    /* Cụm nút nổi gọn ở góc dưới trái (không đè Toast ở góc phải) */
+    .tet-dock {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(127, 29, 29, 0.9);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+    }
+    .tet-dock button {
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .tet-dock button:hover { transform: translateY(-1px); }
+    .tet-dock-lixi {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #7f1d1d;
+    }
+    .tet-dock-toggle {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef9c3;
+    }
+
+    /* Modal bao lì xì / gieo quẻ */
+    .tet-fortune-card {
+      max-width: 420px;
+      text-align: center;
+      background: linear-gradient(160deg, #7f1d1d 0%, #b91c1c 60%, #991b1b 100%);
+      color: #fff;
+      border: 2px solid #fde047;
+    }
+    .tet-envelope-icon {
+      font-size: 4rem;
+      line-height: 1;
+      margin: 6px 0 12px;
+      display: inline-block;
+      animation: tetBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes tetBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .tet-fortune-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.2);
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: #fef08a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .tet-fortune-text {
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: #fef9c3;
+      margin: 0 0 20px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tet-petal, .tet-lantern, .tet-envelope-icon { animation: none !important; }
+      #tet-petals { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -3876,6 +4102,192 @@
     }
 
     init();
+  </script>
+  <script>
+    /* ============================================================
+       CÔNG TẮC CHẾ ĐỘ TẾT ĐINH MÙI 2027
+       -> Đổi thành false sau Tết để quay lại giao diện gốc ngay!
+    ============================================================ */
+    const TET_MODE = true;
+
+    (function initTetDecor() {
+      if (!TET_MODE) return;
+
+      const TET_TARGET = new Date("2027-02-06T00:00:00+07:00").getTime(); // Mùng 1 Tết Đinh Mùi 2027
+      const PETAL_PREF_KEY = "c1_tet_petals_off";
+      const FORTUNES = [
+        { tag: "Đại Cát • Học Tập", text: "Năm Đinh Mùi học đâu nhớ đó, kiểm tra trúng tủ, điểm 10 đều tay!" },
+        { tag: "Thượng Cát • Kiểm Tra", text: "Gặp câu khó là chợt nhớ ngay công thức, bài làm trơn tru từ đầu đến cuối." },
+        { tag: "Cát Tường • Lớp C1", text: "Tập thể C1 (23–27) năm nay đoàn kết hết nấc, hoạt động nào cũng rinh giải lớn!" },
+        { tag: "Hạnh Phúc • Tình Bạn", text: "Cả năm cười thả ga bên hội bạn thân, kỷ yếu chụp kiểu nào cũng xuất sắc." },
+        { tag: "An Khang • Sức Khỏe", text: "Ngủ ngon đủ giấc, tinh thần sảng khoái, không bao giờ gục gã trước deadline." },
+        { tag: "Đại Cát • Tài Lộc", text: "Bao lì xì năm nay dày bất ngờ, tiền tiêu vặt rủng rỉnh cả học kỳ!" },
+        { tag: "Vui Vẻ • Giờ Học", text: "Thoát kiếp bị gọi đúng lúc chưa thuộc bài, giơ tay phát biểu là được cộng điểm." },
+        { tag: "Thượng Cát • Kỷ Yếu", text: "Ngày chụp kỷ yếu nắng đẹp dịu dàng, ảnh nào đăng lên cũng nghìn tim." },
+        { tag: "Tấn Tài • Gia Đình", text: "Gia đình luôn mạnh khỏe, bình an, vạn sự hanh thông trong năm mới Đinh Mùi." },
+        { tag: "Như Ý • Mục Tiêu", text: "Mọi mục tiêu năm 2027 của bạn đều về đích đúng hẹn, thậm chí còn vượt kỳ vọng!" },
+        { tag: "Cát Lành • Tinh Thần", text: "Bớt lo âu, thêm tự tin — phiên bản rực rỡ nhất của bạn đang chờ phía trước." },
+        { tag: "Siêu Cát • Tình Duyên", text: "Người thương năm nay chủ động bắt chuyện, đi học mỗi sáng đều thấy vui!" },
+        { tag: "Bình An • Đời Sống", text: "Ăn ngon mặc đẹp, đi học không kẹt xe, quên áo mưa thì trời tạnh ráo." },
+        { tag: "Đại Cát • May Mắn", text: "Trắc nghiệm lụi phát nào trúng phát đó — nhưng nhớ ôn kỹ cho chắc nhé!" },
+        { tag: "Hưng Vượng • Sáng Tạo", text: "Ý tưởng tuôn trào không dứt, thuyết trình một phát là cả lớp vỗ tay rần rần." },
+        { tag: "Thượng Cát • Ước Mơ", text: "Chúc bạn đỗ đúng nguyện vọng mơ ước và tự hào về nỗ lực của chính mình!" },
+        { tag: "Cát Tường • Thầy Cô", text: "Luôn được thầy cô yêu mến, bạn bè tin tưởng và hỗ trợ hết mình." },
+        { tag: "Vạn Sự Như Ý", text: "Chúc mừng năm mới Đinh Mùi 2027 — Sức khỏe dồi dào, niềm vui đong đầy!" }
+      ];
+
+      let petalsOff = false;
+      try { petalsOff = localStorage.getItem(PETAL_PREF_KEY) === "1"; } catch {}
+
+      document.documentElement.setAttribute("data-tet", "on");
+
+      // 1. Đèn lồng mini 2 bên lề (chỉ hiện trên màn hình lớn)
+      const lanternSVG = `
+        <svg viewBox="0 0 48 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="24" y1="0" x2="24" y2="14" stroke="#FDE047" stroke-width="2"/>
+          <rect x="15" y="13" width="18" height="5" rx="2" fill="#F59E0B"/>
+          <ellipse cx="24" cy="39" rx="19" ry="22" fill="#DC2626"/>
+          <ellipse cx="24" cy="39" rx="12" ry="21.5" stroke="#FDE047" stroke-width="1.2" stroke-opacity="0.65"/>
+          <ellipse cx="24" cy="39" rx="5" ry="21.5" stroke="#FDE047" stroke-width="1" stroke-opacity="0.5"/>
+          <rect x="15" y="59" width="18" height="5" rx="2" fill="#F59E0B"/>
+          <line x1="24" y1="64" x2="24" y2="88" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="20" y1="64" x2="18" y2="82" stroke="#FDE047" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="28" y1="64" x2="30" y2="82" stroke="#FDE047" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`;
+      ["left", "right"].forEach(side => {
+        const l = document.createElement("div");
+        l.className = `tet-lantern ${side}`;
+        l.innerHTML = lanternSVG;
+        document.body.appendChild(l);
+      });
+
+      // 2. Hoa đào / hoa mai rơi nhẹ
+      const petalLayer = document.createElement("div");
+      petalLayer.id = "tet-petals";
+      const symbols = ["🌸", "🌼", "🌸", "✨"];
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement("span");
+        p.className = "tet-petal";
+        p.textContent = symbols[i % symbols.length];
+        p.style.left = `${(i * 8.5 + (i % 3) * 2.5).toFixed(1)}vw`;
+        p.style.fontSize = `${13 + (i % 4) * 3}px`;
+        p.style.animationDuration = `${11 + (i % 5) * 2.6}s`;
+        p.style.animationDelay = `${-(i * 1.9).toFixed(1)}s`;
+        p.style.setProperty("--tet-drift", `${(i % 2 === 0 ? 1 : -1) * (28 + (i % 4) * 14)}px`);
+        petalLayer.appendChild(p);
+      }
+      document.body.appendChild(petalLayer);
+
+      // 3. Banner đếm ngược Tết ở đầu trang chủ
+      const homeContainer = document.querySelector("#home-view .container");
+      let countdownEl = null;
+      if (homeContainer) {
+        const banner = document.createElement("div");
+        banner.className = "tet-banner";
+        banner.innerHTML = `
+          <div class="tet-banner-left">
+            <div class="tet-banner-title">🧧 Chào Xuân Đinh Mùi 2027 • C1 (23–27)</div>
+            <div class="tet-banner-sub" id="tet-banner-sub">Đếm ngược tới Mùng 1 Tết (Thứ Bảy, 06/02/2027)</div>
+          </div>
+          <div class="tet-countdown" id="tet-countdown"></div>
+          <button type="button" class="tet-lixi-cta" id="tet-banner-lixi">🎁 Rút quẻ lì xì</button>
+        `;
+        homeContainer.insertBefore(banner, homeContainer.firstChild);
+        countdownEl = document.getElementById("tet-countdown");
+      }
+
+      function updateCountdown() {
+        if (!countdownEl) return;
+        const diff = TET_TARGET - Date.now();
+        if (diff <= 0) {
+          countdownEl.innerHTML = `<strong style="color:#fef08a; font-size:1rem;">🎉 Chúc Mừng Năm Mới 2027!</strong>`;
+          const sub = document.getElementById("tet-banner-sub");
+          if (sub) sub.textContent = "Chúc tập thể C1 một năm Đinh Mùi Vạn Sự Như Ý ✨";
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const pad = n => String(n).padStart(2, "0");
+        countdownEl.innerHTML = `
+          <div class="tet-time-box"><strong>${d}</strong><span>Ngày</span></div>
+          <div class="tet-time-box"><strong>${pad(h)}</strong><span>Giờ</span></div>
+          <div class="tet-time-box"><strong>${pad(m)}</strong><span>Phút</span></div>
+          <div class="tet-time-box"><strong>${pad(s)}</strong><span>Giây</span></div>
+        `;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 4. Modal Bốc bao lì xì / Gieo quẻ đầu năm
+      const fortuneModal = document.createElement("div");
+      fortuneModal.className = "modal-backdrop";
+      fortuneModal.id = "tet-fortune-modal";
+      fortuneModal.setAttribute("aria-hidden", "true");
+      fortuneModal.innerHTML = `
+        <div class="modal-card tet-fortune-card">
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="icon-btn" id="tet-fortune-close" aria-label="Đóng" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(253,224,71,0.4);">✕</button>
+          </div>
+          <div class="tet-envelope-icon">🧧</div>
+          <div><span class="tet-fortune-badge" id="tet-fortune-tag">Lộc Đầu Xuân</span></div>
+          <p class="tet-fortune-text" id="tet-fortune-text"></p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="tet-lixi-cta" id="tet-fortune-reroll">🎲 Bốc quẻ khác</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(fortuneModal);
+
+      let lastIdx = -1;
+      function drawFortune() {
+        let idx = Math.floor(Math.random() * FORTUNES.length);
+        if (FORTUNES.length > 1 && idx === lastIdx) idx = (idx + 1) % FORTUNES.length;
+        lastIdx = idx;
+        const f = FORTUNES[idx];
+        document.getElementById("tet-fortune-tag").textContent = f.tag;
+        document.getElementById("tet-fortune-text").textContent = `“${f.text}”`;
+        fortuneModal.classList.add("open");
+        fortuneModal.setAttribute("aria-hidden", "false");
+      }
+
+      document.getElementById("tet-fortune-close").addEventListener("click", () => {
+        fortuneModal.classList.remove("open");
+        fortuneModal.setAttribute("aria-hidden", "true");
+      });
+      fortuneModal.addEventListener("click", (e) => {
+        if (e.target === fortuneModal) {
+          fortuneModal.classList.remove("open");
+          fortuneModal.setAttribute("aria-hidden", "true");
+        }
+      });
+      document.getElementById("tet-fortune-reroll").addEventListener("click", drawFortune);
+      document.getElementById("tet-banner-lixi")?.addEventListener("click", drawFortune);
+
+      // 5. Cụm nút nổi gọn ở góc dưới trái (Bốc lì xì + Tắt/Bật hoa rơi)
+      const dock = document.createElement("div");
+      dock.className = "tet-dock";
+      dock.innerHTML = `
+        <button type="button" class="tet-dock-lixi" id="tet-dock-lixi">🧧 Lì xì</button>
+        <button type="button" class="tet-dock-toggle" id="tet-dock-toggle"></button>
+      `;
+      document.body.appendChild(dock);
+
+      function syncPetalState() {
+        petalLayer.style.display = petalsOff ? "none" : "block";
+        const btn = document.getElementById("tet-dock-toggle");
+        btn.textContent = petalsOff ? "🌸 Bật hoa" : "✕ Tắt hoa";
+      }
+      syncPetalState();
+
+      document.getElementById("tet-dock-lixi").addEventListener("click", drawFortune);
+      document.getElementById("tet-dock-toggle").addEventListener("click", () => {
+        petalsOff = !petalsOff;
+        try { localStorage.setItem(PETAL_PREF_KEY, petalsOff ? "1" : "0"); } catch {}
+        syncPetalState();
+      });
+    })();
   </script>
 </body>
 </html>
