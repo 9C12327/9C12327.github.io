@@ -17,7 +17,6 @@
   "students": [
     { "name": "TBA", "group": 1, "avatar": "" },
     { "name": "TBA", "group": 2, "avatar": "" },
-    { "name": "TBA", "group": 3, "avatar": "" },
-    { "name": "TBA", "group": 4, "avatar": "" }
+    { "name": "TBA", "group": 3, "avatar": "" }
   ]
 }
