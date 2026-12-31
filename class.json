@@ -1,0 +1,23 @@
+{
+  "school": "Trường THCS Lộc Hà - phân hiệu 2",
+  "className": "C1",
+  "cohort": "Niên khóa 2023–2027",
+  "intro": "Tập thể lớp C1 khóa 23–27 luôn đoàn kết, nhiệt tình trong học tập và các hoạt động của trường.",
+  "homeroomTeacher": {
+    "name": "Cô Đặng Thị Phượng,
+    "subject": "Giáo viên chủ nhiệm",
+    "avatar": ""
+  },
+  "leaders": [
+    { "name": "Nguyễn Minh Anh", "role": "Lớp trưởng", "avatar": "" },
+    { "name": "Nguyễn Khắc Thành", "role": "Lớp phó học tập 1", "avatar": "" },
+    { "name": "Bùi Bảo Ngọc", "role": "Lớp phó học tập 2", "avatar": "" },
+    { "name": "Lê Đức Hiển Vinh", "role": "Lớp phó học tập 3", "avatar": "avatar/vc.png" }
+  ],
+  "students": [
+    { "name": "TBA", "group": 1, "avatar": "" },
+    { "name": "TBA", "group": 2, "avatar": "" },
+    { "name": "TBA", "group": 3, "avatar": "" },
+    { "name": "TBA", "group": 4, "avatar": "" }
+  ]
+}
