@@ -12,7 +12,7 @@
     { "name": "Nguyễn Minh Anh", "role": "Lớp trưởng", "avatar": "" },
     { "name": "Nguyễn Khắc Thành", "role": "Lớp phó học tập 1", "avatar": "" },
     { "name": "Bùi Bảo Ngọc", "role": "Lớp phó học tập 2", "avatar": "" },
-    { "name": "Lê Đức Hiển Vinh", "role": "Lớp phó học tập 3", "avatar": "avatar/vc.png" }
+    { "name": "Lê Đức Hiển Vinh", "role": "Lớp phó học tập 3", "avatar": "./avatar/vc.png" }
   ],
   "students": [
     { "name": "TBA", "group": 1, "avatar": "" },
