@@ -27,7 +27,7 @@
     "title": "Tiết mục văn nghệ (ad chẳng biết nói gì) của C1 trên sân khấu (1)",
     "credit": "Đội văn nghệ",
     "date": "09/2026",
-    "image": "images/van-nghe-khai-giang_1.jpg"
+    "image": "https://res.cloudinary.com/hn6nkqo0/image/upload/v1798815658/van-nghe-khai-giang_1.jpg"
   },
   {
     "id": "van-nghe-khai-giang-2",
@@ -35,7 +35,7 @@
     "title": "Tiết mục văn nghệ (ad chẳng biết nói gì) của C1 trên sân khấu (2)",
     "credit": "Đội văn nghệ",
     "date": "09/2026",
-    "image": "images/van-nghe-khai-giang_2.jpg"
+    "image": "https://res.cloudinary.com/hn6nkqo0/image/upload/v1798815658/van-nghe-khai-giang_2.jpg"
   },
   {
     "id": "hoat-dong-trung-thu",
@@ -43,7 +43,7 @@
     "title": "Tổ chức Tết Trung thu (không tìm thấy ad đâu :))",
     "credit": "9C1",
     "date": "09/2026",
-    "image": "images/trung-thu-9c1.jpg"
+    "image": "https://res.cloudinary.com/hn6nkqo0/image/upload/v1798815656/trung-thu-9c1.jpg"
   },
   {
     "id": "hau-truong-trung-thu",
@@ -51,7 +51,7 @@
     "title": "Bánh 😶",
     "credit": "TBA",
     "date": "09/2026",
-    "image": "images/banh(trung-thu).jpg"
+    "image": "https://res.cloudinary.com/hn6nkqo0/image/upload/v1798815655/banh_trung-thu.jpg"
   },
   {
     "id": "ky-yeu-lop-hoc",
@@ -70,7 +70,7 @@
     "title": "Ảnh Hiếu (ảnh đầu tiên được đăng)",
     "credit": "Vinh",
     "date": "12/2026",
-    "image": "images/anhhieu1.webp"
+    "image": "https://res.cloudinary.com/hn6nkqo0/image/upload/v1798815309/anhhieu1.webp"
   },
   {
     "id": "quocanh-quangviet",
@@ -78,7 +78,7 @@
     "title": "Quốc Anh x Quang Việt",
     "credit": "Vinh",
     "date": "12/2026",
-    "image": "images/quocanh-quangviet.jfif"
+    "image": "https://res.cloudinary.com/hn6nkqo0/image/upload/v1798815656/quocanh-quangviet.jpg"
   },
   {
     "id": "vanduc-dinhvuong",
@@ -86,6 +86,6 @@
     "title": "Văn Đức x Đình Vương",
     "credit": "Vinh",
     "date": "12/2026",
-    "image": "images/vanduc-dinhvuong.jfif"
+    "image": "https://res.cloudinary.com/hn6nkqo0/image/upload/v1798815657/vanduc-dinhvuong.jpg"
   }
 ]
