@@ -1741,3 +1741,81 @@ img { max-width: 100%; display: block; }
   .btn-primary { padding: 10px 13px; }
   .lightbox-nav { width: 38px; height: 38px; }
 }
+
+/* ============================
+   15. QUYỀN BAN BIÊN TẬP (ALBUM & GIỚI THIỆU)
+============================ */
+.editor-only { display: none !important; }
+body.is-editor .editor-only { display: inline-flex !important; }
+
+.photo-edit-chip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 0.85rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.photo-edit-chip:hover {
+  transform: scale(1.1);
+  background: var(--primary);
+}
+
+.about-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.about-top-bar .back-btn { margin-bottom: 0; }
+
+.about-list-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.about-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1.2fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+.about-row input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.84rem;
+}
+.about-row .icon-btn { width: 34px; height: 34px; flex-shrink: 0; }
+.about-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+@media (max-width: 720px) {
+  .about-row { grid-template-columns: 1fr 1fr; }
+}
