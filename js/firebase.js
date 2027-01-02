@@ -187,7 +187,7 @@ export async function subscribeComments(articleId) {
         });
       });
       paintCommentsList(list);
-      setSyncBadge("live", "Thời gian thực • Firebase");
+      setSyncBadge("live", "Thời gian thực");
       document.getElementById("comment-hint").textContent =
         "Bình luận mới sẽ tự hiện ngay trên mọi thiết bị.";
     },
